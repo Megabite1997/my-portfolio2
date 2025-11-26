@@ -1,6 +1,9 @@
 "use client";
 
 import {
+  ApiOutlined,
+  CloudServerOutlined,
+  CodeOutlined,
   GithubOutlined,
   LinkedinOutlined,
   MailOutlined,
@@ -255,7 +258,12 @@ export default function Home() {
           <Row gutter={[24, 24]}>
             <Col xs={24} md={8}>
               <Card
-                title="Frontend"
+                title={
+                  <span className="flex items-center gap-2">
+                    <CodeOutlined />
+                    <span>Frontend</span>
+                  </span>
+                }
                 className="bg-slate-900/60 border-slate-800"
               >
                 <div className="flex flex-wrap gap-2">
@@ -269,7 +277,12 @@ export default function Home() {
             </Col>
             <Col xs={24} md={8}>
               <Card
-                title="Backend"
+                title={
+                  <span className="flex items-center gap-2">
+                    <ApiOutlined />
+                    <span>Backend</span>
+                  </span>
+                }
                 className="bg-slate-900/60 border-slate-800"
               >
                 <div className="flex flex-wrap gap-2">
@@ -283,7 +296,12 @@ export default function Home() {
             </Col>
             <Col xs={24} md={8}>
               <Card
-                title="Infrastructure"
+                title={
+                  <span className="flex items-center gap-2">
+                    <CloudServerOutlined />
+                    <span>Infrastructure</span>
+                  </span>
+                }
                 className="bg-slate-900/60 border-slate-800"
               >
                 <div className="flex flex-wrap gap-2">
