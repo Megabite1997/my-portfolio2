@@ -20,6 +20,20 @@ import {
   Timeline,
   Typography,
 } from "antd";
+import {
+  SiAmazon,
+  SiAngular,
+  SiAwslambda,
+  SiExpress,
+  SiGoland,
+  SiJavascript,
+  SiMongodb,
+  SiNextdotjs,
+  SiPostgresql,
+  SiReact,
+  SiTypescript,
+  SiVuedotjs,
+} from "react-icons/si";
 
 const { Header, Content, Footer } = Layout;
 const { Title, Paragraph, Text } = Typography;
@@ -31,6 +45,7 @@ const frontendSkills = [
   "Vue",
   "Angular",
 ];
+
 const backendSkills = [
   "Node.js",
   "Express.js",
@@ -38,6 +53,7 @@ const backendSkills = [
   "Golang",
   "PostgreSQL",
 ];
+
 const infraSkills = [
   "AWS ECR",
   "LightSail",
@@ -46,6 +62,58 @@ const infraSkills = [
   "DynamoDB",
   "Secrets Manager",
 ];
+
+const getFrontendIcon = (skill: string) => {
+  switch (skill) {
+    case "JavaScript":
+      return <SiJavascript className="text-yellow-300" />;
+    case "TypeScript":
+      return <SiTypescript className="text-sky-300" />;
+    case "React":
+      return <SiReact className="text-cyan-300" />;
+    case "Next.js":
+      return <SiNextdotjs className="text-slate-200" />;
+    case "Vue":
+      return <SiVuedotjs className="text-emerald-300" />;
+    case "Angular":
+      return <SiAngular className="text-red-300" />;
+    default:
+      return <CodeOutlined />;
+  }
+};
+
+const getBackendIcon = (skill: string) => {
+  switch (skill) {
+    case "Node.js":
+      return <SiJavascript className="text-emerald-300" />;
+    case "Express.js":
+      return <SiExpress className="text-slate-200" />;
+    case "Golang":
+      return <SiGoland className="text-sky-300" />;
+    case "MongoDB":
+      return <SiMongodb className="text-emerald-300" />;
+    case "PostgreSQL":
+      return <SiPostgresql className="text-sky-300" />;
+    default:
+      return <ApiOutlined />;
+  }
+};
+
+const getInfraIcon = (skill: string) => {
+  switch (skill) {
+    case "AWS ECR":
+    case "CloudFront":
+    case "WAF":
+    case "Secrets Manager":
+      return <SiAmazon className="text-emerald-300" />;
+    case "LightSail":
+      return <SiAwslambda className="text-amber-300" />;
+    case "DynamoDB":
+      return <SiMongodb className="text-sky-300" />;
+    default:
+      return <CloudServerOutlined />;
+  }
+};
 
 export default function Home() {
   return (
@@ -77,7 +145,7 @@ export default function Home() {
         <section id="about" className="max-w-5xl mx-auto mb-16">
           <Row gutter={[32, 32]} align="middle">
             <Col xs={24} md={14}>
-              <Space direction="vertical" size="middle" className="w-full">
+              <Space orientation="vertical" size="middle" className="w-full">
                 <Tag color="green" className="w-fit uppercase tracking-wide">
                   Full-Stack • Cloud Ready
                 </Tag>
@@ -107,7 +175,7 @@ export default function Home() {
                   </Button>
                 </Space>
                 <Space size="large" className="mt-4" wrap>
-                  <Space direction="vertical" size={0}>
+                  <Space orientation="vertical" size={0}>
                     <Text className="text-xs! uppercase text-slate-400">
                       Frontend
                     </Text>
@@ -115,7 +183,7 @@ export default function Home() {
                       React, Next.js, Vue, Angular
                     </Text>
                   </Space>
-                  <Space direction="vertical" size={0}>
+                  <Space orientation="vertical" size={0}>
                     <Text className="text-xs! uppercase text-slate-400">
                       Backend
                     </Text>
@@ -123,7 +191,7 @@ export default function Home() {
                       Node.js, Golang, PostgreSQL
                     </Text>
                   </Space>
-                  <Space direction="vertical" size={0}>
+                  <Space orientation="vertical" size={0}>
                     <Text className="text-xs! uppercase text-slate-400">
                       AWS
                     </Text>
@@ -152,17 +220,17 @@ export default function Home() {
                   items={[
                     {
                       color: "green",
-                      children:
+                      content:
                         "Design and build full-stack web apps with React/Next.js frontends and Node.js/Golang backends.",
                     },
                     {
                       color: "green",
-                      children:
+                      content:
                         "Deploy and secure workloads on AWS using ECR, LightSail, CloudFront, WAF, and Secrets Manager.",
                     },
                     {
                       color: "green",
-                      children:
+                      content:
                         "Work with relational and NoSQL data stores: PostgreSQL, MongoDB, DynamoDB.",
                     },
                   ]}
@@ -269,7 +337,10 @@ export default function Home() {
                 <div className="flex flex-wrap gap-2">
                   {frontendSkills.map((skill) => (
                     <Tag key={skill} color="green">
-                      {skill}
+                      <span className="inline-flex items-center gap-1">
+                        {getFrontendIcon(skill)}
+                        <span>{skill}</span>
+                      </span>
                     </Tag>
                   ))}
                 </div>
@@ -288,7 +359,10 @@ export default function Home() {
                 <div className="flex flex-wrap gap-2">
                   {backendSkills.map((skill) => (
                     <Tag key={skill} color="blue">
-                      {skill}
+                      <span className="inline-flex items-center gap-1">
+                        {getBackendIcon(skill)}
+                        <span>{skill}</span>
+                      </span>
                     </Tag>
                   ))}
                 </div>
@@ -307,7 +381,10 @@ export default function Home() {
                 <div className="flex flex-wrap gap-2">
                   {infraSkills.map((skill) => (
                     <Tag key={skill} color="purple">
-                      {skill}
+                      <span className="inline-flex items-center gap-1">
+                        {getInfraIcon(skill)}
+                        <span>{skill}</span>
+                      </span>
                     </Tag>
                   ))}
                 </div>
