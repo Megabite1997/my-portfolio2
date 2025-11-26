@@ -1,65 +1,334 @@
-import Image from "next/image";
+"use client";
+
+import {
+  GithubOutlined,
+  LinkedinOutlined,
+  MailOutlined,
+} from "@ant-design/icons";
+import {
+  Button,
+  Card,
+  Col,
+  Layout,
+  Menu,
+  Row,
+  Space,
+  Tag,
+  Timeline,
+  Typography,
+} from "antd";
+
+const { Header, Content, Footer } = Layout;
+const { Title, Paragraph, Text } = Typography;
+const frontendSkills = [
+  "JavaScript",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "Vue",
+  "Angular",
+];
+const backendSkills = [
+  "Node.js",
+  "Express.js",
+  "MongoDB",
+  "Golang",
+  "PostgreSQL",
+];
+const infraSkills = [
+  "AWS ECR",
+  "LightSail",
+  "CloudFront",
+  "WAF",
+  "DynamoDB",
+  "Secrets Manager",
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <Layout className="min-h-screen bg-slate-950">
+      <Header className="flex items-center justify-between bg-slate-950/80 backdrop-blur border-b border-slate-800 px-4 lg:px-12">
+        <div className="flex items-center gap-2">
+          <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#22c55e]" />
+          <span className="text-sm font-semibold tracking-wide text-slate-100">
+            Megabite1997
+          </span>
+          <span className="text-xs text-slate-400">Full-Stack Developer</span>
+        </div>
+        <Menu
+          theme="dark"
+          mode="horizontal"
+          disabledOverflow
+          className="bg-transparent flex-1 justify-end border-none min-w-0"
+          items={[
+            { key: "about", label: "About" },
+            { key: "projects", label: "Projects" },
+            { key: "experience", label: "Experience" },
+            { key: "skills", label: "Skills" },
+            { key: "contact", label: "Contact" },
+          ]}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </Header>
+
+      <Content className="px-4 lg:px-12 py-10 lg:py-16">
+        <section id="about" className="max-w-5xl mx-auto mb-16">
+          <Row gutter={[32, 32]} align="middle">
+            <Col xs={24} md={14}>
+              <Space direction="vertical" size="middle" className="w-full">
+                <Tag color="green" className="w-fit uppercase tracking-wide">
+                  Full-Stack • Cloud Ready
+                </Tag>
+                <Title
+                  level={1}
+                  className="text-3xl! lg:text-4xl! text-emerald-300! mb-2!"
+                >
+                  Building reliable web platforms from UI to infrastructure.
+                </Title>
+                <Paragraph className="text-slate-400! text-sm! lg:text-base!">
+                  I&apos;m a full-stack developer experienced in modern
+                  JavaScript frameworks and production-grade backends. I design
+                  scalable systems with clean frontends, robust APIs, and
+                  secure, observable infrastructure on AWS.
+                </Paragraph>
+                <Space size="middle" wrap>
+                  <Button
+                    type="primary"
+                    size="large"
+                    className="bg-emerald-500 hover:bg-emerald-400!"
+                    href="#projects"
+                  >
+                    View Projects
+                  </Button>
+                  <Button size="large" href="#contact">
+                    Contact Me
+                  </Button>
+                </Space>
+                <Space size="large" className="mt-4" wrap>
+                  <Space direction="vertical" size={0}>
+                    <Text className="text-xs! uppercase text-slate-400">
+                      Frontend
+                    </Text>
+                    <Text className="text-sm! text-slate-100">
+                      React, Next.js, Vue, Angular
+                    </Text>
+                  </Space>
+                  <Space direction="vertical" size={0}>
+                    <Text className="text-xs! uppercase text-slate-400">
+                      Backend
+                    </Text>
+                    <Text className="text-sm! text-slate-100">
+                      Node.js, Golang, PostgreSQL
+                    </Text>
+                  </Space>
+                  <Space direction="vertical" size={0}>
+                    <Text className="text-xs! uppercase text-slate-400">
+                      AWS
+                    </Text>
+                    <Text className="text-sm! text-slate-100">
+                      ECR, CloudFront, WAF, DynamoDB
+                    </Text>
+                  </Space>
+                </Space>
+                <Space size="middle" className="mt-4" wrap>
+                  <Button shape="circle" icon={<GithubOutlined />} href="#" />
+                  <Button shape="circle" icon={<LinkedinOutlined />} href="#" />
+                  <Button
+                    shape="circle"
+                    icon={<MailOutlined />}
+                    href="#contact"
+                  />
+                </Space>
+              </Space>
+            </Col>
+            <Col xs={24} md={10}>
+              <Card className="bg-slate-900/60 border-slate-800 shadow-lg shadow-emerald-500/10">
+                <Title level={4} className="text-emerald-300! mb-4!">
+                  At a glance
+                </Title>
+                <Timeline
+                  items={[
+                    {
+                      color: "green",
+                      children:
+                        "Design and build full-stack web apps with React/Next.js frontends and Node.js/Golang backends.",
+                    },
+                    {
+                      color: "green",
+                      children:
+                        "Deploy and secure workloads on AWS using ECR, LightSail, CloudFront, WAF, and Secrets Manager.",
+                    },
+                    {
+                      color: "green",
+                      children:
+                        "Work with relational and NoSQL data stores: PostgreSQL, MongoDB, DynamoDB.",
+                    },
+                  ]}
+                />
+              </Card>
+            </Col>
+          </Row>
+        </section>
+
+        <section id="projects" className="max-w-5xl mx-auto mb-16">
+          <Title level={2} className="text-emerald-300! mb-6!">
+            Featured Projects
+          </Title>
+          <Row gutter={[24, 24]}>
+            <Col xs={24} md={12}>
+              <Card
+                title="Full-Stack SaaS Dashboard"
+                className="h-full bg-slate-900/60 border-slate-800"
+              >
+                <Paragraph className="text-slate-400! text-sm!">
+                  Multi-tenant analytics dashboard built with Next.js,
+                  Node.js/Express, and PostgreSQL, featuring role-based access
+                  and responsive UI.
+                </Paragraph>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {["Next.js", "TypeScript", "PostgreSQL", "Tailwind"].map(
+                    (tech) => (
+                      <Tag key={tech} color="default">
+                        {tech}
+                      </Tag>
+                    ),
+                  )}
+                </div>
+              </Card>
+            </Col>
+            <Col xs={24} md={12}>
+              <Card
+                title="Event-driven API Platform"
+                className="h-full bg-slate-900/60 border-slate-800"
+              >
+                <Paragraph className="text-slate-400! text-sm!">
+                  Golang microservices exposing REST/GraphQL APIs backed by
+                  MongoDB and DynamoDB, containerised and shipped to AWS ECR.
+                </Paragraph>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {["Golang", "MongoDB", "DynamoDB", "AWS ECR"].map((tech) => (
+                    <Tag key={tech} color="default">
+                      {tech}
+                    </Tag>
+                  ))}
+                </div>
+              </Card>
+            </Col>
+          </Row>
+        </section>
+
+        <section id="experience" className="max-w-5xl mx-auto mb-16">
+          <Title level={2} className="text-emerald-300! mb-6!">
+            Experience Snapshot
+          </Title>
+          <Row gutter={[24, 24]}>
+            <Col xs={24} md={12}>
+              <Card className="bg-slate-900/60 border-slate-800">
+                <Title level={4} className="text-emerald-300! mb-2!">
+                  Frontend Engineering
+                </Title>
+                <Paragraph className="text-slate-400! text-sm!">
+                  Building design systems and production-ready UIs in React and
+                  Next.js, with experience also in Vue and Angular for
+                  cross-stack teams.
+                </Paragraph>
+              </Card>
+            </Col>
+            <Col xs={24} md={12}>
+              <Card className="bg-slate-900/60 border-slate-800">
+                <Title level={4} className="text-emerald-300! mb-2!">
+                  Backend & APIs
+                </Title>
+                <Paragraph className="text-slate-400! text-sm!">
+                  Designing RESTful APIs and services using Node.js/Express and
+                  Golang, with focus on performance, observability, and clean
+                  architecture.
+                </Paragraph>
+              </Card>
+            </Col>
+          </Row>
+        </section>
+
+        <section id="skills" className="max-w-5xl mx-auto mb-16">
+          <Title level={2} className="text-emerald-300! mb-6!">
+            Skills
+          </Title>
+          <Row gutter={[24, 24]}>
+            <Col xs={24} md={8}>
+              <Card
+                title="Frontend"
+                className="bg-slate-900/60 border-slate-800"
+              >
+                <div className="flex flex-wrap gap-2">
+                  {frontendSkills.map((skill) => (
+                    <Tag key={skill} color="green">
+                      {skill}
+                    </Tag>
+                  ))}
+                </div>
+              </Card>
+            </Col>
+            <Col xs={24} md={8}>
+              <Card
+                title="Backend"
+                className="bg-slate-900/60 border-slate-800"
+              >
+                <div className="flex flex-wrap gap-2">
+                  {backendSkills.map((skill) => (
+                    <Tag key={skill} color="blue">
+                      {skill}
+                    </Tag>
+                  ))}
+                </div>
+              </Card>
+            </Col>
+            <Col xs={24} md={8}>
+              <Card
+                title="Infrastructure"
+                className="bg-slate-900/60 border-slate-800"
+              >
+                <div className="flex flex-wrap gap-2">
+                  {infraSkills.map((skill) => (
+                    <Tag key={skill} color="purple">
+                      {skill}
+                    </Tag>
+                  ))}
+                </div>
+              </Card>
+            </Col>
+          </Row>
+        </section>
+
+        <section id="contact" className="max-w-5xl mx-auto mb-8">
+          <Card className="bg-slate-900/60 border-emerald-500/40">
+            <Row gutter={[24, 24]} align="middle">
+              <Col xs={24} md={16}>
+                <Title level={3} className="text-emerald-300! mb-2!">
+                  Let&apos;s build something.
+                </Title>
+                <Paragraph className="text-slate-400! text-sm!">
+                  Open to full-time roles and impactful projects where I can
+                  contribute across frontend, backend, and cloud infrastructure.
+                </Paragraph>
+              </Col>
+              <Col xs={24} md={8} className="flex md:justify-end">
+                <Button
+                  type="primary"
+                  size="large"
+                  icon={<MailOutlined />}
+                  href="mailto:youremail@example.com"
+                  className="bg-emerald-500 hover:bg-emerald-400! w-full md:w-auto"
+                >
+                  Email Me
+                </Button>
+              </Col>
+            </Row>
+          </Card>
+        </section>
+      </Content>
+
+      <Footer className="bg-slate-950/80 border-t border-slate-800 text-center text-xs text-slate-500">
+        © {new Date().getFullYear()} Megabite1997 · Full-Stack Developer
+      </Footer>
+    </Layout>
   );
 }
