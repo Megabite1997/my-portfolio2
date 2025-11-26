@@ -16,12 +16,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="bg-slate-950 text-slate-400 antialiased">
+      <body className="bg-slate-50 text-slate-900 antialiased">
         <ConfigProvider
           theme={{
-            algorithm: theme.darkAlgorithm,
+            algorithm: theme.defaultAlgorithm,
             token: {
-              colorPrimary: "#22c55e",
+              colorPrimary: "#16a34a",
               borderRadius: 8,
               fontFamily:
                 "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif",

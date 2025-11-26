@@ -117,14 +117,14 @@ const getInfraIcon = (skill: string) => {
 
 export default function Home() {
   return (
-    <Layout className="min-h-screen bg-slate-950">
-      <Header className="flex items-center justify-between bg-slate-950/80 backdrop-blur border-b border-slate-800 px-4 lg:px-12">
+    <Layout className="min-h-screen bg-slate-50">
+      <Header className="flex items-center justify-between bg-slate-900 text-slate-50 backdrop-blur border-b border-slate-900/60 px-4 lg:px-12">
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#22c55e]" />
-          <span className="text-sm font-semibold tracking-wide text-slate-100">
-            Megabite1997
+          <span className="text-sm font-semibold tracking-wide text-slate-50">
+            Tada Chaipanya
           </span>
-          <span className="text-xs text-slate-400">Full-Stack Developer</span>
+          <span className="text-xs text-emerald-300">Full-Stack Developer</span>
         </div>
         <Menu
           theme="dark"
@@ -141,21 +141,21 @@ export default function Home() {
         />
       </Header>
 
-      <Content className="px-4 lg:px-12 py-10 lg:py-16">
+      <Content className="px-4 lg:px-12 py-10 lg:py-16 bg-slate-50">
         <section id="about" className="max-w-5xl mx-auto mb-16">
           <Row gutter={[32, 32]} align="middle">
             <Col xs={24} md={14}>
               <Space orientation="vertical" size="middle" className="w-full">
                 <Tag color="green" className="w-fit uppercase tracking-wide">
-                  Full-Stack • Cloud Ready
+                  Tada Chaipanya • Full-Stack • Cloud Ready
                 </Tag>
                 <Title
                   level={1}
-                  className="text-3xl! lg:text-4xl! text-emerald-300! mb-2!"
+                  className="text-3xl! lg:text-4xl! text-emerald-500! mb-2!"
                 >
                   Building reliable web platforms from UI to infrastructure.
                 </Title>
-                <Paragraph className="text-slate-400! text-sm! lg:text-base!">
+                <Paragraph className="text-slate-600! text-sm! lg:text-base!">
                   I&apos;m a full-stack developer experienced in modern
                   JavaScript frameworks and production-grade backends. I design
                   scalable systems with clean frontends, robust APIs, and
@@ -201,8 +201,20 @@ export default function Home() {
                   </Space>
                 </Space>
                 <Space size="middle" className="mt-4" wrap>
-                  <Button shape="circle" icon={<GithubOutlined />} href="#" />
-                  <Button shape="circle" icon={<LinkedinOutlined />} href="#" />
+                  <Button
+                    shape="circle"
+                    icon={<GithubOutlined />}
+                    href="https://github.com/Megabite1997"
+                    target="_blank"
+                    rel="noreferrer"
+                  />
+                  <Button
+                    shape="circle"
+                    icon={<LinkedinOutlined />}
+                    href="https://www.linkedin.com/in/tada-chaipanya-47b849214/"
+                    target="_blank"
+                    rel="noreferrer"
+                  />
                   <Button
                     shape="circle"
                     icon={<MailOutlined />}
@@ -212,8 +224,8 @@ export default function Home() {
               </Space>
             </Col>
             <Col xs={24} md={10}>
-              <Card className="bg-slate-900/60 border-slate-800 shadow-lg shadow-emerald-500/10">
-                <Title level={4} className="text-emerald-300! mb-4!">
+              <Card className="bg-white border-emerald-100 shadow-lg shadow-emerald-500/10">
+                <Title level={4} className="text-emerald-500! mb-4!">
                   At a glance
                 </Title>
                 <Timeline
@@ -241,16 +253,16 @@ export default function Home() {
         </section>
 
         <section id="projects" className="max-w-5xl mx-auto mb-16">
-          <Title level={2} className="text-emerald-300! mb-6!">
+          <Title level={2} className="text-emerald-500! mb-6!">
             Featured Projects
           </Title>
           <Row gutter={[24, 24]}>
             <Col xs={24} md={12}>
               <Card
                 title="Full-Stack SaaS Dashboard"
-                className="h-full bg-slate-900/60 border-slate-800"
+                className="h-full bg-white border-slate-200 shadow-sm"
               >
-                <Paragraph className="text-slate-400! text-sm!">
+                <Paragraph className="text-slate-600! text-sm!">
                   Multi-tenant analytics dashboard built with Next.js,
                   Node.js/Express, and PostgreSQL, featuring role-based access
                   and responsive UI.
@@ -269,9 +281,9 @@ export default function Home() {
             <Col xs={24} md={12}>
               <Card
                 title="Event-driven API Platform"
-                className="h-full bg-slate-900/60 border-slate-800"
+                className="h-full bg-white border-slate-200 shadow-sm"
               >
-                <Paragraph className="text-slate-400! text-sm!">
+                <Paragraph className="text-slate-600! text-sm!">
                   Golang microservices exposing REST/GraphQL APIs backed by
                   MongoDB and DynamoDB, containerised and shipped to AWS ECR.
                 </Paragraph>
@@ -288,16 +300,16 @@ export default function Home() {
         </section>
 
         <section id="experience" className="max-w-5xl mx-auto mb-16">
-          <Title level={2} className="text-emerald-300! mb-6!">
+          <Title level={2} className="text-emerald-500! mb-6!">
             Experience Snapshot
           </Title>
           <Row gutter={[24, 24]}>
             <Col xs={24} md={12}>
-              <Card className="bg-slate-900/60 border-slate-800">
-                <Title level={4} className="text-emerald-300! mb-2!">
+              <Card className="bg-white border-slate-200 shadow-sm">
+                <Title level={4} className="text-emerald-500! mb-2!">
                   Frontend Engineering
                 </Title>
-                <Paragraph className="text-slate-400! text-sm!">
+                <Paragraph className="text-slate-600! text-sm!">
                   Building design systems and production-ready UIs in React and
                   Next.js, with experience also in Vue and Angular for
                   cross-stack teams.
@@ -305,11 +317,11 @@ export default function Home() {
               </Card>
             </Col>
             <Col xs={24} md={12}>
-              <Card className="bg-slate-900/60 border-slate-800">
-                <Title level={4} className="text-emerald-300! mb-2!">
+              <Card className="bg-white border-slate-200 shadow-sm">
+                <Title level={4} className="text-emerald-500! mb-2!">
                   Backend & APIs
                 </Title>
-                <Paragraph className="text-slate-400! text-sm!">
+                <Paragraph className="text-slate-600! text-sm!">
                   Designing RESTful APIs and services using Node.js/Express and
                   Golang, with focus on performance, observability, and clean
                   architecture.
@@ -320,7 +332,7 @@ export default function Home() {
         </section>
 
         <section id="skills" className="max-w-5xl mx-auto mb-16">
-          <Title level={2} className="text-emerald-300! mb-6!">
+          <Title level={2} className="text-emerald-500! mb-6!">
             Skills
           </Title>
           <Row gutter={[24, 24]}>
@@ -332,7 +344,7 @@ export default function Home() {
                     <span>Frontend</span>
                   </span>
                 }
-                className="bg-slate-900/60 border-slate-800"
+                className="bg-white border-slate-200 shadow-sm"
               >
                 <div className="flex flex-wrap gap-2">
                   {frontendSkills.map((skill) => (
@@ -354,7 +366,7 @@ export default function Home() {
                     <span>Backend</span>
                   </span>
                 }
-                className="bg-slate-900/60 border-slate-800"
+                className="bg-white border-slate-200 shadow-sm"
               >
                 <div className="flex flex-wrap gap-2">
                   {backendSkills.map((skill) => (
@@ -376,7 +388,7 @@ export default function Home() {
                     <span>Infrastructure</span>
                   </span>
                 }
-                className="bg-slate-900/60 border-slate-800"
+                className="bg-white border-slate-200 shadow-sm"
               >
                 <div className="flex flex-wrap gap-2">
                   {infraSkills.map((skill) => (
@@ -394,13 +406,13 @@ export default function Home() {
         </section>
 
         <section id="contact" className="max-w-5xl mx-auto mb-8">
-          <Card className="bg-slate-900/60 border-emerald-500/40">
+          <Card className="bg-white border-emerald-200 shadow-md">
             <Row gutter={[24, 24]} align="middle">
               <Col xs={24} md={16}>
-                <Title level={3} className="text-emerald-300! mb-2!">
+                <Title level={3} className="text-emerald-600! mb-2!">
                   Let&apos;s build something.
                 </Title>
-                <Paragraph className="text-slate-400! text-sm!">
+                <Paragraph className="text-slate-600! text-sm!">
                   Open to full-time roles and impactful projects where I can
                   contribute across frontend, backend, and cloud infrastructure.
                 </Paragraph>
@@ -421,7 +433,7 @@ export default function Home() {
         </section>
       </Content>
 
-      <Footer className="bg-slate-950/80 border-t border-slate-800 text-center text-xs text-slate-500">
+      <Footer className="bg-slate-900 text-slate-300 border-t border-slate-900/60 text-center text-xs">
         © {new Date().getFullYear()} Megabite1997 · Full-Stack Developer
       </Footer>
     </Layout>
