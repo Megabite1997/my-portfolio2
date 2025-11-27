@@ -156,10 +156,14 @@ export default function Home() {
                   Building reliable web platforms from UI to infrastructure.
                 </Title>
                 <Paragraph className="text-slate-600! text-sm! lg:text-base!">
-                  I&apos;m a full-stack developer experienced in modern
-                  JavaScript frameworks and production-grade backends. I design
-                  scalable systems with clean frontends, robust APIs, and
-                  secure, observable infrastructure on AWS.
+                  Hi!, I&apos;m{" "}
+                  <span className="font-semibold text-emerald-600!">
+                    Tada Chaipanya
+                  </span>
+                  , a full-stack developer experienced in modern JavaScript
+                  frameworks and production-grade backends. I design scalable
+                  systems with clean frontends, robust APIs, and secure,
+                  observable infrastructure on AWS.
                 </Paragraph>
                 <Space size="middle" wrap>
                   <Button
@@ -179,8 +183,10 @@ export default function Home() {
                     <Text className="text-xs! uppercase text-slate-400">
                       Frontend
                     </Text>
-                    <Text className="text-sm! text-slate-100">
-                      React, Next.js, Vue, Angular
+                    <Text className="text-sm! text-slate-100 flex items-center">
+                      <SiReact className="text-cyan-300" />
+                      React, <SiNextdotjs className="text-black" />
+                      Next.js, Vue, Angular
                     </Text>
                   </Space>
                   <Space orientation="vertical" size={0}>
@@ -262,6 +268,9 @@ export default function Home() {
                 title="Full-Stack SaaS Dashboard"
                 className="h-full bg-white border-slate-200 shadow-sm"
               >
+                <div className="h-40 w-full rounded-lg bg-linear-to-br from-emerald-50 to-slate-100 border border-emerald-100 flex items-center justify-center text-slate-400 text-sm">
+                  Project preview placeholder
+                </div>
                 <Paragraph className="text-slate-600! text-sm!">
                   Multi-tenant analytics dashboard built with Next.js,
                   Node.js/Express, and PostgreSQL, featuring role-based access
@@ -276,6 +285,14 @@ export default function Home() {
                     ),
                   )}
                 </div>
+                <Button
+                  className="mt-4"
+                  href="https://example.com/saas-dashboard"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Project
+                </Button>
               </Card>
             </Col>
             <Col xs={24} md={12}>
@@ -283,6 +300,9 @@ export default function Home() {
                 title="Event-driven API Platform"
                 className="h-full bg-white border-slate-200 shadow-sm"
               >
+                <div className="h-40 w-full rounded-lg bg-linear-to-br from-blue-50 to-slate-100 border border-blue-100 flex items-center justify-center text-slate-400 text-sm">
+                  Project preview placeholder
+                </div>
                 <Paragraph className="text-slate-600! text-sm!">
                   Golang microservices exposing REST/GraphQL APIs backed by
                   MongoDB and DynamoDB, containerised and shipped to AWS ECR.
@@ -294,6 +314,14 @@ export default function Home() {
                     </Tag>
                   ))}
                 </div>
+                <Button
+                  className="mt-4"
+                  href="https://example.com/event-api"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Project
+                </Button>
               </Card>
             </Col>
           </Row>
